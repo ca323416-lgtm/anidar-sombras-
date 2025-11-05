@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Anidar las Sombras - AR</title>
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.3.0/dist/aframe-environment-component.min.js"></script>
+</head>
+<body>
+<a-scene embedded arjs="sourceType: webcam;">
+
+    <!-- Árbol central -->
+    <a-entity id="arbol" position="0 0 -3">
+        <a-cone color="#8B4513" height="3" radius-bottom="0.8" radius-top="0.1"></a-cone>
+        <a-cylinder color="#654321" position="0 -1.5 0" height="1" radius="0.5"></a-cylinder>
+        
+        <!-- Hombre viejo - lado izquierdo -->
+        <a-entity id="viejo" position="-1.5 0.5 0">
+            <a-cylinder color="#333333" height="1.2" radius="0.2"></a-cylinder>
+            <a-sphere color="#222222" position="0 0.8 0" radius="0.3"></a-sphere>
+            <!-- Fantasma del hijo -->
+            <a-entity class="fantasma" position="0 1 0" animation="property: scale; to: 1.5 1.5 1.5; dir: alternate; loop: true; dur: 2000">
+                <a-sphere color="#ADD8E6" opacity="0.7" radius="0.2"></a-sphere>
+            </a-entity>
+        </a-entity>
+
+        <!-- Hombre joven - lado derecho -->
+        <a-entity id="joven" position="1.5 0.5 0">
+            <a-cylinder color="#666666" height="1.2" radius="0.2"></a-cylinder>
+            <a-sphere color="#444444" position="0 0.8 0" radius="0.3"></a-sphere>
+            <!-- Fantasma de la niña -->
+            <a-entity class="fantasma" position="0 1 0" animation="property: scale; to: 1.8 1.8 1.8; dir: alternate; loop: true; dur: 1500">
+                <a-sphere color="#FFB6C1" opacity="0.7" radius="0.15"></a-sphere>
+            </a-entity>
+        </a-entity>
+
+        <!-- Texto flotante -->
+        <a-text value="Y su final se eterniza..." position="0 2.5 0" color="#FFFFFF" align="center" width="8"></a-text>
+    </a-entity>
+
+    <!-- Sonido ambiental -->
+    <a-sound src="https://cdn.aframe.io/basic-guide/audio/backgroundnoise.wav" autoplay="true" loop="true"></a-sound>
+
+</a-scene>
+
+<style>
+    .fantasma {
+        animation: aparecer 3s infinite alternate;
+    }
+    @keyframes aparecer {
+        0% { opacity: 0.3; }
+        100% { opacity: 0.8; }
+    }
+    body {
+        margin: 0;
+        overflow: hidden;
+    }
+</style>
+</body>
+</html>
